@@ -64,24 +64,31 @@
     <div class="container">
         <div style="text-align: center; margin-bottom: 4rem;">
             <span class="hero-tag" style="color: var(--accent-copper);">MAGAZYN I AKTUALNOŚCI</span>
-            <h3 class="editorial-heading">Najnowsze wydarzenia w kole</h3>
+            <h3 class="editorial-heading">Najnowsze wpisy z naszej strony</h3>
         </div>
+        
         <div class="cards-dock-grid" style="margin-top: 0;">
-            <div class="dock-card" style="border-top-color: var(--hero-bg);">
-                <span style="color: var(--text-muted);">20 Grudnia 2026</span>
-                <h4 style="font-size: 1.3rem;">Zakończenie inwentaryzacji zwierzyny w obwodach</h4>
-                <p>Podsumowanie wyników liczenia zwierzyny grubej przeprowadzone wspólnie ze służbami leśnymi.</p>
-            </div>
-            <div class="dock-card" style="border-top-color: var(--hero-bg);">
-                <span style="color: var(--text-muted);">10 Grudnia 2026</span>
-                <h4 style="font-size: 1.3rem;">Wywóz karmy objętościowej do paśników</h4>
-                <p>Akcja logistyczna członków koła przygotowująca obwody na nadejście mrozów i śniegów.</p>
-            </div>
-            <div class="dock-card" style="border-top-color: var(--hero-bg);">
-                <span style="color: var(--text-muted);">1 Listopada 2026</span>
-                <h4 style="font-size: 1.3rem;">Uroczysta msza hubertowska</h4>
-                <p>Tradycyjne obchody święta patrona myśliwych z udziałem pocztów sztandarowych.</p>
-            </div>
+            <?php
+            $args = array(
+                'posts_per_page' => 3,
+                'post_status' => 'publish'
+            );
+            $latest_posts = new WP_Query($args);
+            if ($latest_posts->have_posts()) :
+                while ($latest_posts->have_posts()) : $latest_posts->the_post();
+                    ?>
+                    <div class="dock-card" style="border-top-color: var(--hero-bg);">
+                        <span style="color: var(--text-muted);"><?php echo get_the_date(); ?></span>
+                        <h4 style="font-size: 1.3rem;"><a href="<?php the_permalink(); ?>" style="color: var(--text-dark); text-decoration: none;"><?php the_title(); ?></a></h4>
+                        <p><?php echo wp_trim_words(get_the_excerpt(), 20); ?></p>
+                    </div>
+                    <?php
+                endwhile;
+                wp_reset_postdata();
+            else :
+                echo '<p style="text-align: center; width: 100%; color: #64748b;">Brak wpisów do wyświetlenia.</p>';
+            endif;
+            ?>
         </div>
     </div>
 </div>
